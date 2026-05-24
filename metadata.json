@@ -1,0 +1,6 @@
+{
+  "name": "The Capital Guru",
+  "description": "India's Premium Trading Intelligence Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

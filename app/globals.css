@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-brand-black: #050505;
+  --color-brand-dark: #0D0D0D;
+  --color-brand-blue: #C6A55C; /* Temporary fallback for any straggler blue references */
+  --color-brand-green: #0EA76B;
+  --color-brand-gold: #D4AF37;
+  --color-brand-gold-rich: #C6A55C;
+  --color-brand-white: #FFFFFF;
+  --color-brand-gray: #B8B8B8;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-black text-brand-white font-sans antialiased selection:bg-brand-gold/30 selection:text-white;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/[0.03] backdrop-blur-md border border-white/5 shadow-2xl rounded-2xl;
+}
+
+.gradient-text {
+  @apply text-transparent bg-clip-text bg-gradient-to-b from-brand-white to-[#B8B8B8];
+}
+
+.gradient-text-gold {
+  @apply text-transparent bg-clip-text bg-gradient-to-b from-[#D4AF37] to-[#C6A55C];
+}
+
+@layer utilities {
+  @keyframes accordion-down {
+    from { height: 0 }
+    to { height: var(--radix-accordion-content-height) }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height) }
+    to { height: 0 }
+  }
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+}
